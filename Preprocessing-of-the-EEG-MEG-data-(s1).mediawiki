@@ -78,6 +78,20 @@ A complete definition of the features in the data browser can be found [[Preproc
 == Extraction of the independent components (s3) ==
 
 
+== Manual labeling of the independent components (s4) ==
+
+==== Manual revision of eye-related artifacts (s4a) ====
+
+
+== Segmentation of the data (s5) ==
+
+
+== Manual revision of the segmented data (s6) ==
+
+
+== Final creation of the epoched data (s7) ==
+
+
 == General considerations ==
 
 ==== The metadata file ====
