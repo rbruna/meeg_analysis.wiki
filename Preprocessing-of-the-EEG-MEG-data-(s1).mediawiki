@@ -32,7 +32,7 @@ participant-2   task-1   stage-1   participant-2_task-1_file-2.fif   NaN   NaN
 After this, executing the script <code>s0_createMetaFile.m</code> will generate the project database, and store it (by default) in the <code>meta/</code> folder (this is, file <code>meta/times.mat</code>).
 
 
-== Artifact extraction (s1) ==
+== Automatic artifacts extraction (s1) ==
 
 Once the database has been created, the system can start the pre-processing itself. The first step is to identify the artifacts present in the data, firstly by automatic means using [https://www.fieldtriptoolbox.org/tutorial/automatic_artifact_rejection/ FieldTrip's automatic detection algorithm].
 
@@ -60,6 +60,22 @@ By default, the artifact extraction uses the database generated in the previous 
 # A third mode looks for all files in the folder <code>config.path.raw</code> matching the pattern defined in <code>config.path.patt</code> and uses the file name as participant ID and "task" as the generic task ID.
 
 Although all three modes can be used, we recommend using the <code>times</code> file, as it provide a much better control of the system behavior.
+
+
+== Manual artifacts revision (s2) ==
+
+The automatic detection of artifacts is useful, but it relies on a very fine tuning of the parameters. Even with this fine tuning, it usually gives false positives (i.e., marking as an artifact a fragment where no artifact is present) or negatives (i.e., not noticing a real artifact in the data). Therefore, human intervention is usually needed and desired. In this system, the manual revision of artifacts is used in steps s2 and s4a.
+
+Executing the script <code>s2_artifactReview.m</code> allows for the revision of the artifacts currently defined, either in the previous step (s1) or in previous executions of this script (this is, can be called iteratively until an optimal result is achieved). The script loads the metadata file generated in the previous step and the corresponding data, and shows the time series together with the artifacts using a modified version of FieldTrip's data browser.
+
+The data browser shows the artifacts as shadowed areas in different colors, namely: (1) light red for blinks and ocular movements (labeled "eog"); (2) purplish-blue for SQUID or electrode jumps (labeled "jump"); (3) green for electromyographic artifacts (labeled "muscle"); and (4) grey for a wildcard marker (labeled "visual") to add artifacts or mark segments as invalid without assigning one of the previous labels. The modification of the artifacts definitions will be "remembered" by the system when the data browser is closed.
+
+Additionally, the data browser allows for the labeling of "bad channels", this is, channels where the recorded activity is not related to electrophysiological data, but to a bad connection or an amplifier-related problem. The channels marks as "bad" here are stored together with the metadata, and "remembered" by the system when the data browser is closed.
+
+A complete definition of the features in the data browser can be found [[Preprocessing-of-the-EEG-MEG-data-%28s1%29/_edit#Use_of_the_data_browser_myft_databrowser| in the corresponding section]].
+
+==== Use of the data browser (myft_databrowser) ====
+
 
 == General considerations ==
 
