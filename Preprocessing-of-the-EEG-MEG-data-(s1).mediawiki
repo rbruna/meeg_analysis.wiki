@@ -3,7 +3,7 @@ For the purposes of this repository, the pre-processing of the data consists on 
 There are 8 "steps":
 __TOC__
 
-== Database creation (s0) ==
+== Creation of the database (s0) ==
 
 The first step is to indicate the system the location of the EEG or MEG data, and to label these data correctly. This is done by means of the "times" file, located (by default) in the <code>meta/</code> folder (this is, file <code>meta/times</code> with no extension).
 
@@ -73,6 +73,9 @@ The data browser shows the artifacts as shadowed areas in different colors, name
 Additionally, the data browser allows for the labeling of "bad channels", this is, channels where the recorded activity is not related to electrophysiological data, but to a bad connection or an amplifier-related problem. The channels marks as "bad" here are stored together with the metadata, and "remembered" by the system when the data browser is closed.
 
 A complete definition of the features in the data browser can be found [[Preprocessing-of-the-EEG-MEG-data-(s1)#use-of-the-data-browser| in the corresponding section]].
+
+
+== Extraction of the independent components (s3) ==
 
 
 == General considerations ==
