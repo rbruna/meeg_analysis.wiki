@@ -74,8 +74,6 @@ Additionally, the data browser allows for the labeling of "bad channels", this i
 
 A complete definition of the features in the data browser can be found [[Preprocessing-of-the-EEG-MEG-data-(s1)#use-of-the-data-browser| in the corresponding section]].
 
-==== Use of the data browser ====
-
 
 == General considerations ==
 
@@ -110,3 +108,5 @@ The structure of the file is as follows:
 ** <code>types</code>: Cell array containing the dictionary of component labels.
 ** <code>SOBI</code>: Structure containing the mixing and unmixing matrices for each data type, along with the component labels.
 ** <code>history</code>: Cell array containing the past versions of the "compinfo" structure.
+
+==== Use of the data browser ====
