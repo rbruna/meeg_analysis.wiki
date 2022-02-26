@@ -32,7 +32,7 @@ participant-2   task-1   stage-1   participant-2_task-1_file-2.fif   NaN   NaN
 After this, executing the script <code>s0_createMetaFile.m</code> will generate the project database, and store it (by default) in the <code>meta/</code> folder (this is, file <code>meta/times.mat</code>).
 
 
-== Automatic artifacts extraction (s1) ==
+== Automatic detection of artifacts (s1) ==
 
 Once the database has been created, the system can start the pre-processing itself. The first step is to identify the artifacts present in the data, firstly by automatic means using [https://www.fieldtriptoolbox.org/tutorial/automatic_artifact_rejection/ FieldTrip's automatic detection algorithm].
 
@@ -62,7 +62,7 @@ By default, the artifact extraction uses the database generated in the previous 
 Although all three modes can be used, we recommend using the <code>times</code> file, as it provide a much better control of the system behavior.
 
 
-== Manual artifacts revision (s2) ==
+== Manual revision of artifacts (s2) ==
 
 The automatic detection of artifacts is useful, but it relies on a very fine tuning of the parameters. Even with this fine tuning, it usually gives false positives (i.e., marking as an artifact a fragment where no artifact is present) or negatives (i.e., not noticing a real artifact in the data). Therefore, human intervention is usually needed and desired. In this system, the manual revision of artifacts is used in steps s2 and s4a.
 
