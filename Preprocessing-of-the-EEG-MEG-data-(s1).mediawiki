@@ -9,27 +9,25 @@ The first step is to indicate the system the location of the EEG or MEG data, an
 
 This file is a space- or tabulator-separated values file with the following structure:
 
-{|
-| Participant-ID || Task-ID || Stage-ID || Location-of-the-dataset || Beginning-time || Ending-time
-|}
+<pre>
+Participant-ID   Task-ID   Stage-ID   Location-of-the-dataset   Beginning-time   Ending-time
+</pre>
 
-Where the beginning (end) time is the time, in seconds, where the current task starts (ends) in the defined file. If the task starts (ends) in the beginning (ending) of the file, this field should be replaced by NaN.
+Where the beginning (end) time is the time, in seconds, where the current task starts (ends) in the defined file. If the task starts (ends) in the beginning (ending) of the file, this field should be replaced by <code>NaN</code>.
 
 For example, if we have one task starting at the beginning of the file and ending after 5 minutes, the corresponding entry in the times file would be:
 
-{|
-| participant-1 || task-1 || stage-1 || participant-1_task-1.fif || NaN || 300
-|}
+<pre>
+participant-1   task-1   stage-1   participant-1_task-1.fif   NaN   NaN
+</pre>
 
 If a task covers more than one file, several entries can be added for it, one per file, and the system will concatenate them. For example, if one participant (participant-1) has only one file, and another (participant-2) has two files, the corresponding entries would be:
 
-{|
-| participant-1 || task-1 || stage-1 || participant-1_task-1.fif || NaN || NaN
-|-
-| participant-2 || task-1 || stage-1 || participant-2_task-1_file-1.fif || NaN || NaN
-|-
-| participant-2 || task-1 || stage-1 || participant-2_task-1_file-2.fif || NaN || NaN
-|}
+<pre>
+participant-1   task-1   stage-1   participant-1_task-1.fif          NaN   NaN
+participant-2   task-1   stage-1   participant-2_task-1_file-1.fif   NaN   NaN
+participant-2   task-1   stage-1   participant-2_task-1_file-2.fif   NaN   NaN
+</pre>
 
 After this, executing the script <code>s0_createMetaFile.m</code> will generate the project database, and store it (by default) in the <code>meta/</code> folder (this is, file <code>meta/times.mat</code>).
 
@@ -70,29 +68,29 @@ Although all three modes can be used, we recommend using the <code>times</code> 
 The metadata files, stored in <code>meta/trl/</code> constitute the primary database of the pre-processing subsystem. These files are generated in the first step (s1), usually from the information in the <code>times</code> file, and contain all the metadata of interest from the original data files and the automatic and user-performed procedures.
 
 The structure of the file is as follows:
-* subject : String containing the participant ID.
-* task : String containing the task ID.
-* stage : String containing the stage ID.
-* fileinfo : Array of structures, with one entry per data file, containing the following information:
-** dataset : Full path (usually relative) to the current data file.
-** index : In the case of a task divided into several files, index of the current file.
-** begtime : Time, in seconds, where the useful data starts in the file. NaN indicates the beginning of the file itself.
-** endtime : Time, in seconds, where the useful data ends in the file. NaN indicates the end of the file itself.
-** header : File metadata, in FieldTrip header format.
-** headshape : If defined, head shape of the participant.
-** event : List of events in the current file.
-* chaninfo : Structure for the channel metadata, containing the following information:
-** bad : List of labels for the "bad" channels.
-* artinfo : Structure for the artifact definition, containing the following information:
-** step : String containing the last step where this structure was edited.
-** date : String containing the last time when this structure was edited.
-** config : FieldTrip configuration structure listing the parameters used the last time this structure was edited.
-** artifact : FieldTrip artifact structure with the current artifact definition.
-** history : Cell array containing the past versions of the "artinfo" structure.
-* compinfo : Structure for the independent components, containing the following information:
-** step : String containing the last step where this structure was edited.
-** date : String containing the last time when this structure was edited.
-** config : FieldTrip configuration structure listing the parameters used the last time this structure was edited.
-** types : Cell array containing the dictionary of component labels.
-** SOBI : Structure containing the mixing and unmixing matrices for each data type, along with the component labels.
-** history : Cell array containing the past versions of the "compinfo" structure.
+* <code>subject</code>: String containing the participant ID.
+* <code>task</code>: String containing the task ID.
+* <code>stage</code>: String containing the stage ID.
+* <code>fileinfo</code>: Array of structures, with one entry per data file, containing the following information:
+** <code>dataset</code>: Full path (usually relative) to the current data file.
+** <code>index</code>: In the case of a task divided into several files, index of the current file.
+** <code>begtime</code>: Time, in seconds, where the useful data starts in the file. <code>NaN</code> indicates the beginning of the file itself.
+** <code>endtime</code>: Time, in seconds, where the useful data ends in the file. <code>NaN</code> indicates the end of the file itself.
+** <code>header</code>: File metadata, in FieldTrip header format.
+** <code>headshape</code>: If defined, head shape of the participant.
+** <code>event</code>: List of events in the current file.
+* <code>chaninfo</code>: Structure for the channel metadata, containing the following information:
+** <code>bad</code>: List of labels for the "bad" channels.
+* <code>artinfo</code>: Structure for the artifact definition, containing the following information:
+** <code>step</code>: String containing the last step where this structure was edited.
+** <code>date</code>: String containing the last time when this structure was edited.
+** <code>config</code>: FieldTrip configuration structure listing the parameters used the last time this structure was edited.
+** <code>artifact</code>: FieldTrip artifact structure with the current artifact definition.
+** <code>history</code>: Cell array containing the past versions of the "artinfo" structure.
+* <code>compinfo</code>: Structure for the independent components, containing the following information:
+** <code>step</code>: String containing the last step where this structure was edited.
+** <code>date</code>: String containing the last time when this structure was edited.
+** <code>config</code>: FieldTrip configuration structure listing the parameters used the last time this structure was edited.
+** <code>types</code>: Cell array containing the dictionary of component labels.
+** <code>SOBI</code>: Structure containing the mixing and unmixing matrices for each data type, along with the component labels.
+** <code>history</code>: Cell array containing the past versions of the "compinfo" structure.
