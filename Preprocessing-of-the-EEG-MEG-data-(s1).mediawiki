@@ -1,0 +1,98 @@
+For the purposes of this repository, the pre-processing of the data consists on the detection, characterization and labeling of noise, artifacts, and broken channels. Nevertheless, the pre-processing section also includes the segmentation of the data into artifact-clean epochs, either segmented from external events or not.
+
+There are 8 "steps":
+__TOC__
+
+== Database creation (s0) ==
+
+The first step is to indicate the system the location of the EEG or MEG data, and to label these data correctly. This is done by means of the "times" file, located (by default) in the <code>meta/</code> folder (this is, file <code>meta/times</code> with no extension).
+
+This file is a space- or tabulator-separated values file with the following structure:
+
+{|
+| Participant-ID || Task-ID || Stage-ID || Location-of-the-dataset || Beginning-time || Ending-time
+|}
+
+Where the beginning (end) time is the time, in seconds, where the current task starts (ends) in the defined file. If the task starts (ends) in the beginning (ending) of the file, this field should be replaced by NaN.
+
+For example, if we have one task starting at the beginning of the file and ending after 5 minutes, the corresponding entry in the times file would be:
+
+{|
+| participant-1 || task-1 || stage-1 || participant-1_task-1.fif || NaN || 300
+|}
+
+If a task covers more than one file, several entries can be added for it, one per file, and the system will concatenate them. For example, if one participant (participant-1) has only one file, and another (participant-2) has two files, the corresponding entries would be:
+
+{|
+| participant-1 || task-1 || stage-1 || participant-1_task-1.fif || NaN || NaN
+|-
+| participant-2 || task-1 || stage-1 || participant-2_task-1_file-1.fif || NaN || NaN
+|-
+| participant-2 || task-1 || stage-1 || participant-2_task-1_file-2.fif || NaN || NaN
+|}
+
+After this, executing the script <code>s0_createMetaFile.m</code> will generate the project database, and store it (by default) in the <code>meta/</code> folder (this is, file <code>meta/times.mat</code>).
+
+
+== Artifact extraction (s1) ==
+
+Once the database has been created, the system can start the pre-processing itself. The first step is to identify the artifacts present in the data, firstly by automatic means using [https://www.fieldtriptoolbox.org/tutorial/automatic_artifact_rejection/ FieldTrip's automatic detection algorithm].
+
+The system allows for the detection of 3 different types of artifacts, each detected separately and stored with the corresponding label:
+# Blinks and eye movements, using the channels defined in <code>config.channel.eog</code>. FieldTrip is able to automatically detect many electrooculogram channels when using the generic definition "EOG".<br/>The search for this kind of artifacts can be disable by setting <code>config.lookfor.eog</code> to <code>false</code>.
+# SQUID jumps, using the channels defined in <code>config.channel.jump</code>. Generic channel descriptions as "MEG" or "EEG" can be used here, and FieldTrip will recognize most of them.<br/>The search for this kind of artifacts can be disable by setting <code>config.lookfor.jump</code> to <code>false</code>.
+# Muscular artifacts, using the channels defined in <code>config.channel.muscle</code>. Generic channel descriptions as "MEG" or "EEG" can be used here, and FieldTrip will recognize most of them.<br/>The search for this kind of artifacts can be disable by setting <code>config.lookfor.muscle</code> to <code>false</code>.
+
+Executing the script <code>s1_artifactExtraction.m</code> will (1) load all the data files for each combination of participant, task and stage ID, (2) extract the metadata from these files, (3) look for the requested artifacts, and (4) store all this information as a file (by default) in the <code>meta/trl/</code> folder, with the name <code>participant-ID_task-IDstage-ID.mat</code>.
+
+==== Channel renaming ====
+
+As indicated above, FieldTrip is able to identify channels pertaining to several generic groups, as "EOG" or "MEG". To do this, the code uses the labels of the channels, and compares them against a database. In occasions, the names of the channels in the data are not informative (for example, "X1" for "External channel #1") and FieldTrip will fail at detecting its nature.
+
+To avoid this, it is possible to rename some channels of the data in this step, and the change will be stored together with the rest of metadata. The system allows for the renaming of three groups of channels:
+* The channels listed in <code>config.physio.EOG</code> will be renamed as electrooculogram channels, using the generic name "EOG###" with "###" the number of order of the channel in this list.
+* The channels listed in <code>config.physio.EKG</code> will be renamed as electrocardiogram channels, using the generic name "EKG###" with "###" the number of order of the channel in this list.
+* The channels listed in <code>config.physio.EMG</code> will be renamed as electromyogram channels, using the generic name "EMG###" with "###" the number of order of the channel in this list.
+
+==== Special modes ====
+
+By default, the artifact extraction uses the database generated in the previous step. However, there are other two modes of working:
+# The default mode is to load the database generated in the previous step, and look for the data files indicated there under the root path defined in <code>config.path.raw</code>.
+# A second mode looks for all files in the folder <code>config.path.raw</code> and uses the [https://mathworks.com/help/matlab/ref/regexp.html regular expression] defined in <code>config.path.regexp</code> to extract the participant and task ID from the file name.
+# A third mode looks for all files in the folder <code>config.path.raw</code> matching the pattern defined in <code>config.path.patt</code> and uses the file name as participant ID and "task" as the generic task ID.
+
+Although all three modes can be used, we recommend using the <code>times</code> file, as it provide a much better control of the system behavior.
+
+== General considerations ==
+
+==== The metadata file ====
+
+The metadata files, stored in <code>meta/trl/</code> constitute the primary database of the pre-processing subsystem. These files are generated in the first step (s1), usually from the information in the <code>times</code> file, and contain all the metadata of interest from the original data files and the automatic and user-performed procedures.
+
+The structure of the file is as follows:
+* subject : String containing the participant ID.
+* task : String containing the task ID.
+* stage : String containing the stage ID.
+* fileinfo : Array of structures, with one entry per data file, containing the following information:
+** dataset : Full path (usually relative) to the current data file.
+** index : In the case of a task divided into several files, index of the current file.
+** begtime : Time, in seconds, where the useful data starts in the file. NaN indicates the beginning of the file itself.
+** endtime : Time, in seconds, where the useful data ends in the file. NaN indicates the end of the file itself.
+** header : File metadata, in FieldTrip header format.
+** headshape : If defined, head shape of the participant.
+** event : List of events in the current file.
+* chaninfo : Structure for the channel metadata, containing the following information:
+** bad : List of labels for the "bad" channels.
+* artinfo : Structure for the artifact definition, containing the following information:
+** step : String containing the last step where this structure was edited.
+** date : String containing the last time when this structure was edited.
+** config : FieldTrip configuration structure listing the parameters used the last time this structure was edited.
+** artifact : FieldTrip artifact structure with the current artifact definition.
+** history : Cell array containing the past versions of the "artinfo" structure.
+* compinfo : Structure for the independent components, containing the following information:
+** step : String containing the last step where this structure was edited.
+** date : String containing the last time when this structure was edited.
+** config : FieldTrip configuration structure listing the parameters used the last time this structure was edited.
+** types : Cell array containing the dictionary of component labels.
+** SOBI : Structure containing the mixing and unmixing matrices for each data type, along with the component labels.
+** history : Cell array containing the past versions of the "compinfo" structure.
