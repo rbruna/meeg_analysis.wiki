@@ -83,10 +83,22 @@ Briefly, ICA consists in finding an optimal projection of the data such that the
 
 Executing the script <code>s2_artifactReview.m</code> performs this component analysis over the data. In order to find an optimal projection for data with different orders of magnitude (for example, EEG and MEG data, or gradiometers and magnetometers in Neuromag systems), the component analysis is performed separately for each of the channel groups defined in <code>config.channel.data</code>. Furthermore, neither bad the channels marked as "bad" in previous analyses nor those defined in <code>config.data.ignore</code> are taken into account for it. The result is stored along with the rest of the metadata, and can be used in the next steps.
 
+In order to get a good estimation of the real independent components of the data, not affected by noise, the segments marked as artifacts will not be included in the SOBI algorithm. The only exception in the default configuration are the eye-related artifacts (blinks and eye movements), as these artifacts are usually easy to remove using this procedure. The labels of the artifacts '''not''' included in the analysis can be defined by modifying the value of <code>config.artifact</code>.
+
 
 == Manual labeling of the independent components (s4) ==
 
+Once the signal has been projected over independent components in the previous step, it is possible to identify some interfering signals. In particular, it is possible to identify easily the eye-related components (blinks and eye movements) and the heart-related component (given the power of the heart contraction, the EKG can be observed almost in any part of the body). Although several algorithms have been developed to automatically identify the independent components, in this system the identification is made manually.
+
+Executing the script <code>s3_selectArtifactsICs.m</code> allows for the identification of these components. The script leads both the metadata (with the independent components added in the previous step and the labels added in previous executions of the current one) and the data, and shows it using the data browser. The information is similar to that displayed in step 2, but there are several differences: (1) instead of the channel, each time series displayed in the data browser represents one independent component; (2) the independent components are displayed separately for each channel group selected in the previous step; and (3) the topological map (map representing the contribution of each channel to the current component, with spatial meaning) appears by the side of the component label.
+
+In addition to the data browser, a dialog window appears asking for the components to label as either EOG (eye-related components) or EKG (heart-related components), and upon accepting this dialog box, two new data browser windows will appear: the first containing the original data, and the second with a simulation of the data after removing the indicated components (both eye- and heart-related). If the result is satisfactory, the new labeling of the components will be stored, and the system will load the next file. Of the result is not satisfactory, the user can change the definition of the artifactual components.
+
+A complete definition of the features in the data browser can be found [[Preprocessing-of-the-EEG-MEG-data-(s1)#use-of-the-data-browser| in the corresponding section]].
+
 ==== Manual revision of eye-related artifacts (s4a) ====
+
+
 
 
 == Segmentation of the data (s5) ==
