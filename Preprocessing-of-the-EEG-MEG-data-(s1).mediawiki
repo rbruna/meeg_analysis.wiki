@@ -98,7 +98,11 @@ A complete definition of the features in the data browser can be found [[Preproc
 
 ==== Manual revision of eye-related artifacts (s4a) ====
 
+The eye-related artifacts are problematic in two ways: (1) the interference is usually much larger in amplitude than the signa of interest, virtually destroying the useful information; and (2) if the participants blinks or moves her/his eyes during or near the presentation of a stimulus, it is not possible to guarantee that he/she perceived it in the desired moment, invalidating the trial. The second issue is related to the task underwent by the participant, and can or cannot be solved depending on it. On the other hand, removing the eye-related signal from the mixture of signals that is the EEG or MEG recording virtually solves the first issue. Therefore, after the removal of eye-related components, some eye-related artifacts can disappear.
 
+Executing the script <code>s4a_reviewBlinkArtifacts.m</code> allows for the redefinition of the artifacts presents in the data, but after removing the components marked as artifactual in the previous step. This is, this step is similar to the step 2 (s2), with the only difference that the eye- and heart-related components are removed from the data.
+
+Any artifact type can be added or removed in this step (sometimes removing the heart-related artifact can remove a "peak" in the data previously identifies as a SQUID jump, for example). Nevertheless, it is more useful to remove those segments marked as eye-related artifacts but that no longer show this interference.
 
 
 == Segmentation of the data (s5) ==
