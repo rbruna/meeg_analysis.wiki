@@ -1,11 +1,11 @@
-For the purposes of this repository, the pre-processing of the data consists on the detection, characterization and labeling of noise, artifacts, and broken channels. Nevertheless, the pre-processing section also includes the segmentation of the data into artifact-clean epochs, either segmented from external events or not.
+For the purposes of this pipeline, the pre-processing of the data consists on the detection, characterization and labeling of noise, artifacts, and broken channels. Nevertheless, the pre-processing section also includes the segmentation of the data into artifact-clean epochs, either segmented from external events or not.
 
 There are 8 "steps":
 __TOC__
 
 == Creation of the database (s0) ==
 
-The first step is to indicate the system the location of the EEG or MEG data, and to label these data correctly. This is done by means of the "times" file, located (by default) in the <code>meta/</code> folder (this is, file <code>meta/times</code> with no extension).
+The first step is to define the location of the EEG or MEG data, and to label these data correctly. This is done by means of the "times" file, located (by default) in the <code>meta/</code> folder (this is, file <code>meta/times</code> with no extension).
 
 This file is a space- or tabulator-separated values file with the following structure:
 
@@ -21,7 +21,7 @@ For example, if we have one task starting at the beginning of the file and endin
 participant-1   task-1   stage-1   participant-1_task-1.fif   NaN   NaN
 </pre>
 
-If a task covers more than one file, several entries can be added for it, one per file, and the system will concatenate them. For example, if one participant (participant-1) has only one file, and another (participant-2) has two files, the corresponding entries would be:
+If a task covers more than one file, several entries can be added for it, one per file, and the code will concatenate them. For example, if one participant (participant-1) has only one file, and another (participant-2) has two files, the corresponding entries would be:
 
 <pre>
 participant-1   task-1   stage-1   participant-1_task-1.fif          NaN   NaN
@@ -34,9 +34,9 @@ After this, executing the script <code>s0_createMetaFile.m</code> will generate 
 
 == Automatic detection of artifacts (s1) ==
 
-Once the database has been created, the system can start the pre-processing itself. The first step is to identify the artifacts present in the data, firstly by automatic means using [https://www.fieldtriptoolbox.org/tutorial/automatic_artifact_rejection/ FieldTrip's automatic detection algorithm].
+Once the database has been created, we can start the pre-processing itself. The first step is to identify the artifacts present in the data, firstly by automatic means using [https://www.fieldtriptoolbox.org/tutorial/automatic_artifact_rejection/ FieldTrip's automatic detection algorithm].
 
-The system allows for the detection of 3 different types of artifacts, each detected separately and stored with the corresponding label:
+The code allows for the automatic detection of 3 different types of artifacts, each detected separately and stored with the corresponding label:
 # Blinks and eye movements, using the channels defined in <code>config.channel.eog</code>. FieldTrip is able to automatically detect many electrooculogram channels when using the generic definition "EOG".<br/>The search for this kind of artifacts can be disable by setting <code>config.lookfor.eog</code> to <code>false</code>.
 # SQUID jumps, using the channels defined in <code>config.channel.jump</code>. Generic channel descriptions as "MEG" or "EEG" can be used here, and FieldTrip will recognize most of them.<br/>The search for this kind of artifacts can be disable by setting <code>config.lookfor.jump</code> to <code>false</code>.
 # Muscular artifacts, using the channels defined in <code>config.channel.muscle</code>. Generic channel descriptions as "MEG" or "EEG" can be used here, and FieldTrip will recognize most of them.<br/>The search for this kind of artifacts can be disable by setting <code>config.lookfor.muscle</code> to <code>false</code>.
@@ -47,7 +47,7 @@ Executing the script <code>s1_artifactExtraction.m</code> will (1) load all the 
 
 As indicated above, FieldTrip is able to identify channels pertaining to several generic groups, as "EOG" or "MEG". To do this, the code uses the labels of the channels, and compares them against a database. In occasions, the names of the channels in the data are not informative (for example, "X1" for "External channel #1") and FieldTrip will fail at detecting its nature.
 
-To avoid this, it is possible to rename some channels of the data in this step, and the change will be stored together with the rest of metadata. The system allows for the renaming of three groups of channels:
+To avoid this, it is possible to rename some channels of the data in this step, and the change will be stored together with the rest of metadata. The code allows for the renaming of three groups of channels:
 * The channels listed in <code>config.physio.EOG</code> will be renamed as electrooculogram channels, using the generic name "EOG###" with "###" the number of order of the channel in this list.
 * The channels listed in <code>config.physio.EKG</code> will be renamed as electrocardiogram channels, using the generic name "EKG###" with "###" the number of order of the channel in this list.
 * The channels listed in <code>config.physio.EMG</code> will be renamed as electromyogram channels, using the generic name "EMG###" with "###" the number of order of the channel in this list.
@@ -59,18 +59,18 @@ By default, the artifact extraction uses the database generated in the previous 
 # A second mode looks for all files in the folder <code>config.path.raw</code> and uses the [https://mathworks.com/help/matlab/ref/regexp.html regular expression] defined in <code>config.path.regexp</code> to extract the participant and task ID from the file name.
 # A third mode looks for all files in the folder <code>config.path.raw</code> matching the pattern defined in <code>config.path.patt</code> and uses the file name as participant ID and "task" as the generic task ID.
 
-Although all three modes can be used, we recommend using the <code>times</code> file, as it provide a much better control of the system behavior.
+Although all three modes can be used, we recommend using the <code>times</code> file, as it provide a much better control of the data.
 
 
 == Manual revision of artifacts (s2) ==
 
-The automatic detection of artifacts is useful, but it relies on a very fine tuning of the parameters. Even with this fine tuning, it usually gives false positives (i.e., marking as an artifact a fragment where no artifact is present) or negatives (i.e., not noticing a real artifact in the data). Therefore, human intervention is usually needed and desired. In this system, the manual revision of artifacts is used in steps s2 and s4a.
+The automatic detection of artifacts is useful, but it relies on a very fine tuning of the parameters. Even with this fine tuning, it usually gives false positives (i.e., marking as an artifact a fragment where no artifact is present) or negatives (i.e., not noticing a real artifact in the data). Therefore, human intervention is usually needed and desired. In this pipeline, the manual revision of artifacts is used in steps s2 and s4a.
 
 Executing the script <code>s2_artifactReview.m</code> allows for the revision of the artifacts currently defined, either in the previous step (s1) or in previous executions of this script (this is, can be called iteratively until an optimal result is achieved). The script loads the metadata file generated in the previous step and the corresponding data, and shows the time series together with the artifacts using a modified version of FieldTrip's data browser.
 
-The data browser shows the artifacts as shadowed areas in different colors, namely: (1) light red for blinks and ocular movements (labeled as "eog"); (2) purplish-blue for SQUID or electrode jumps (labeled as "jump"); (3) green for electromyographic artifacts (labeled as "muscle"); and (4) grey for a wildcard marker (labeled as "visual") to add artifacts or mark segments as invalid without assigning one of the previous labels. The modification of the artifacts definitions will be "remembered" by the system when the data browser is closed.
+The data browser shows the artifacts as shadowed areas in different colors, namely: (1) light red for blinks and ocular movements (labeled as "eog"); (2) purplish-blue for SQUID or electrode jumps (labeled as "jump"); (3) green for electromyographic artifacts (labeled as "muscle"); and (4) grey for a wildcard marker (labeled as "visual") to add artifacts or mark segments as invalid without assigning one of the previous labels. The modification of the artifacts definitions will be "remembered" in the metadata files when the data browser is closed.
 
-Additionally, the data browser allows for the labeling of "bad channels", this is, channels where the recorded activity is not related to electrophysiological data, but to a bad connection or an amplifier-related problem. The channels marks as "bad" here are stored together with the metadata, and "remembered" by the system when the data browser is closed.
+Additionally, the data browser allows for the labeling of "bad channels", this is, channels where the recorded activity is not related to electrophysiological data, but to a bad connection or an amplifier-related problem. The channels marks as "bad" here are stored together with the metadata, and "remembered" in the metadata files when the data browser is closed.
 
 A complete definition of the features in the data browser can be found [[Preprocessing-of-the-EEG-MEG-data-(s1)#use-of-the-data-browser| in the corresponding section]].
 
@@ -79,7 +79,7 @@ A complete definition of the features in the data browser can be found [[Preproc
 
 The process of recording electrophysiological data is greatly limited by the fact that many of the mechanisms in the body (and outside of it) produce signals indistinguishable from those of interest. In the case of EEG and MEG the information of interest comes from the brain, but other body functions (e.g., the heart beats, the muscle contractions, the movement of the eyes) or external sources of noise (e.g., the power line) are also recorded by the system. This is similar to the [https://en.wikipedia.org/wiki/Cocktail_party_effect cocktail party problem], and the [https://en.wikipedia.org/wiki/Independent_component_analysis independent component analysis (ICA)] is a natural way to try to solve it.
 
-Briefly, ICA consists in finding an optimal projection of the data such that the statistically independent "sources" of the recorded data can be easily distinguished. In the system presented here we use second order blind identification (SOBI), a variation over ICA, to achieve this separation. The use of SOBI arises from several tests performed in the LNCyC that indicates that its performance in separating the different components of interest is superior to other methods, but this choice is not at all intended as a way of pontificate, and the method can be changed without affecting the rest of the pre-processing pipeline.
+Briefly, ICA consists in finding an optimal projection of the data such that the statistically independent "sources" of the recorded data can be easily distinguished. In the pipeline presented here we use second order blind identification (SOBI), a variation over ICA, to achieve this separation. The use of SOBI arises from several tests performed in the LNCyC that indicates that its performance in separating the different components of interest is superior to other methods, but this choice is not at all intended as a way of pontificate, and the method can be changed without affecting the rest of the pre-processing pipeline.
 
 Executing the script <code>s2_artifactReview.m</code> performs this component analysis over the data. In order to find an optimal projection for data with different orders of magnitude (for example, EEG and MEG data, or gradiometers and magnetometers in Neuromag systems), the component analysis is performed separately for each of the channel groups defined in <code>config.channel.data</code>. Furthermore, neither bad the channels marked as "bad" in previous analyses nor those defined in <code>config.data.ignore</code> are taken into account for it. The result is stored along with the rest of the metadata, and can be used in the next steps.
 
@@ -88,11 +88,11 @@ In order to get a good estimation of the real independent components of the data
 
 == Manual labeling of the independent components (s4) ==
 
-Once the signal has been projected over independent components in the previous step, it is possible to identify some interfering signals. In particular, it is possible to identify easily the eye-related components (blinks and eye movements) and the heart-related component (given the power of the heart contraction, the EKG can be observed almost in any part of the body). Although several algorithms have been developed to automatically identify the independent components, in this system the identification is made manually.
+Once the signal has been projected over independent components in the previous step, it is possible to identify some interfering signals. In particular, it is possible to identify easily the eye-related components (blinks and eye movements) and the heart-related component (given the power of the heart contraction, the EKG can be observed almost in any part of the body). Although several algorithms have been developed to automatically identify the independent components, in this pipeline the identification is made manually.
 
 Executing the script <code>s3_selectArtifactsICs.m</code> allows for the identification of these components. The script leads both the metadata (with the independent components added in the previous step and the labels added in previous executions of the current one) and the data, and shows it using the data browser. The information is similar to that displayed in step 2, but there are several differences: (1) instead of the channel, each time series displayed in the data browser represents one independent component; (2) the independent components are displayed separately for each channel group selected in the previous step; and (3) the topological map (map representing the contribution of each channel to the current component, with spatial meaning) appears by the side of the component label.
 
-In addition to the data browser, a dialog window appears asking for the components to label as either EOG (eye-related components) or EKG (heart-related components), and upon accepting this dialog box, two new data browser windows will appear: the first containing the original data, and the second with a simulation of the data after removing the indicated components (both eye- and heart-related). If the result is satisfactory, the new labeling of the components will be stored, and the system will load the next file. Of the result is not satisfactory, the user can change the definition of the artifactual components.
+In addition to the data browser, a dialog window appears asking for the components to label as either EOG (eye-related components) or EKG (heart-related components), and upon accepting this dialog box, two new data browser windows will appear: the first containing the original data, and the second with a simulation of the data after removing the indicated components (both eye- and heart-related). If the result is satisfactory, the new labeling of the components will be stored, and the code will load the next file. Of the result is not satisfactory, the user can change the definition of the artifactual components.
 
 A complete definition of the features in the data browser can be found [[Preprocessing-of-the-EEG-MEG-data-(s1)#use-of-the-data-browser| in the corresponding section]].
 
@@ -118,7 +118,7 @@ Any artifact type can be added or removed in this step (sometimes removing the h
 
 ==== The metadata file ====
 
-The metadata files, stored in <code>meta/trl/</code> constitute the primary database of the pre-processing subsystem. These files are generated in the first step (s1), usually from the information in the <code>times</code> file, and contain all the metadata of interest from the original data files and the automatic and user-performed procedures.
+The metadata files, stored in <code>meta/trl/</code> constitute the primary database of the pre-processing section. These files are generated in the first step (s1), usually from the information in the <code>times</code> file, and contain all the metadata of interest from the original data files and the automatic and user-performed procedures.
 
 The structure of the file is as follows:
 * <code>subject</code>: String containing the participant ID.
