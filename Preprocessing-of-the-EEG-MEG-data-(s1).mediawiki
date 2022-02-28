@@ -129,6 +129,8 @@ In either case, the result of this segmentation step is not real usable data, as
 
 ==== Segmentation of task data ====
 
+The script <s5a_extractSketch_task.m</code> generates sketches of the epoched data according to a trial definition. This trial definition can either: (1) be generated on the fly, using a trial definition function (similar to [https://www.fieldtriptoolbox.org/example/making_your_own_trialfun_for_conditional_trial_definition/ those used in FieldTrip]) provided using the field <code>config.trialfun</code>; or (2) be provided by a behavioral file containing the trial definition for each participant, task, and stage, stored in (by default) <code>meta/beh/</code>, and named participant-ID_task-IDstage-ID. The information contained in this file can be found in [[The-behavioral-file|the corresponding page]].
+
 ==== Segmentation of task-free (resting-state) data ====
 
 
