@@ -42,6 +42,7 @@ After this, executing the script <code>s0_createMetaFile.m</code> will generate 
 
 
 == Automatic detection of artifacts (s1) ==
+<em>Main article: [[Automatic-detection-of-artifacts|Automatic detection of artifacts]]</em>
 
 Once the database has been created, we can start the pre-processing itself. The first step is to identify the artifacts present in the data, firstly by automatic means using [https://www.fieldtriptoolbox.org/tutorial/automatic_artifact_rejection/ FieldTrip's automatic detection algorithm].
 
@@ -72,6 +73,7 @@ Although all three modes can be used, we recommend using the <code>times</code> 
 
 
 == Manual revision of artifacts (s2) ==
+<em>Main article: [[Manual-revision-of-artifacts|Manual revision of artifacts]]</em>
 
 The automatic detection of artifacts is useful, but it relies on a very fine tuning of the parameters. Even with this fine tuning, it usually gives false positives (i.e., marking as an artifact a fragment where no artifact is present) or negatives (i.e., not noticing a real artifact in the data). Therefore, human intervention is usually needed and desired. In this pipeline, the manual revision of artifacts is used in steps s2 and s4a.
 
@@ -85,6 +87,7 @@ A complete definition of the features in the data browser can be found [[The-dat
 
 
 == Extraction of the independent components (s3) ==
+<em>Main article: [[Extraction-of-the-independent-components|Extraction of the independent components]]</em>
 
 The process of recording electrophysiological data is greatly limited by the fact that many of the mechanisms in the body (and outside of it) produce signals indistinguishable from those of interest. In the case of EEG and MEG the information of interest comes from the brain, but other body functions (e.g., the heart beats, the muscle contractions, the movement of the eyes) or external sources of noise (e.g., the power line) are also recorded by the system. This is similar to the [https://en.wikipedia.org/wiki/Cocktail_party_effect cocktail party problem], and the [https://en.wikipedia.org/wiki/Independent_component_analysis independent component analysis (ICA)] is a natural way to try to solve it.
 
@@ -96,6 +99,7 @@ In order to get a good estimation of the real independent components of the data
 
 
 == Manual labeling of the independent components (s4) ==
+<em>Main article: [[Manual-labeling-of-the-independent-components|Manual labeling of the independent components]]</em>
 
 Once the signal has been projected over independent components in the previous step, it is possible to identify some interfering signals. In particular, it is possible to identify easily the eye-related components (blinks and eye movements) and the heart-related component (given the power of the heart contraction, the EKG can be observed almost in any part of the body). Although several algorithms have been developed to automatically identify the independent components, in this pipeline the identification is made manually.
 
@@ -115,10 +119,13 @@ Any artifact type can be added or removed in this step (sometimes removing the h
 
 
 == Segmentation of the data (s5) ==
+<em>Main article: [[Segmentation-of-the-data|Segmentation of the data]]</em>
 
 
 == Manual revision of the segmented data (s6) ==
+<em>Main article: [[Manual-revision-of-the-segmented-data|Manual revision of the segmented data]]</em>
 
 
 == Final creation of the epoched data (s7) ==
+<em>Main article: [[Final-creation-of-the-epoched-data|Final creation of the epoched data]]</em>
 
