@@ -121,6 +121,16 @@ Any artifact type can be added or removed in this step (sometimes removing the h
 == Segmentation of the data (s5) ==
 <em>Main article: [[Segmentation-of-the-data|Segmentation of the data]]</em>
 
+All the labeling made until this moment are stored in the metadata files, and each step leads both these files and the corresponding data files, which remain untouched. Also until this moment, the data has only been labeled, indicating bad channels, bad segments (this is, artifacts), or bad (independent) components.
+
+The idea behind the current step is to segment the continuous data into epochs, either consecutive (for task-free data) or depending on markers (for task data), in such a way that the artifacted segments are avoided, and the bad (independent) components removed. This segmentation process is different for task-free and task data, so either of two separated scripts (<code>s5a_extractSketch_task.m</code> and <code>s5b_extractSketch_resting.m</code>) can be used.
+
+In either case, the result of this segmentation step is not real usable data, as artifacted segments or bad components can leak through the previous steps. The scripts generate a <em>sketch</em> data file, stored in (by default) <code>data/sketch/</code>, where a summary of the information of each epoch is stored, but with a much lower weight than the real unprocessed data (thus the name). A complete definition of the contents of this file can be found in [[The-sketch-file|the corresponding page]].
+
+==== Segmentation of task data ====
+
+==== Segmentation of task-free (resting-state) data ====
+
 
 == Manual revision of the segmented data (s6) ==
 <em>Main article: [[Manual-revision-of-the-segmented-data|Manual revision of the segmented data]]</em>
