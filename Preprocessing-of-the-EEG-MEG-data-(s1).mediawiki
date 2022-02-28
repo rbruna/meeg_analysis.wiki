@@ -93,7 +93,7 @@ In addition to the data browser, a dialog window appears asking for the componen
 
 A complete definition of the features in the data browser can be found [[The-data-browser| in the corresponding page]].
 
-==== Manual revision of eye-related artifacts (s4a) ====
+==== Manual revision of eye-related artifacts ====
 
 The eye-related artifacts are problematic in two ways: (1) the interference is usually much larger in amplitude than the signa of interest, virtually destroying the useful information; and (2) if the participants blinks or moves her/his eyes during or near the presentation of a stimulus, it is not possible to guarantee that he/she perceived it in the desired moment, invalidating the trial. The second issue is related to the task underwent by the participant, and can or cannot be solved depending on it. On the other hand, removing the eye-related signal from the mixture of signals that is the EEG or MEG recording virtually solves the first issue. Therefore, after the removal of eye-related components, some eye-related artifacts can disappear.
 
