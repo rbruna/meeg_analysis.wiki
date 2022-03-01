@@ -1,1 +1,0 @@
-The data browser is the main way to interact with the bad channels and artifacts definitions.
