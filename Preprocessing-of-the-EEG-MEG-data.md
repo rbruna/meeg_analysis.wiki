@@ -35,6 +35,14 @@ participant-2   task-1   stage-1   participant-2_task-1_file-1.fif   NaN   NaN
 participant-2   task-1   stage-1   participant-2_task-1_file-2.fif   NaN   NaN
 ```
 
+In the same line, if a task is split in two parts in the file, with an in-between segment that needs to be avoided (for example, an acquisition setup with two resting states acquisitions separated by a task), several entries can also be added, with the adequate start and end values. For example, if the file for one participant (participant-2) contains 300 seconds of a task (task-1) starting in the beginning, then 300 seconds of another task, and after it the task is the same again (task-1), the corresponding entries would be:
+
+```
+participant-1   task-1   stage-1   participant-1_task-1.fif   NaN   NaN
+participant-2   task-1   stage-1   participant-2_task-1.fif   NaN   300
+participant-2   task-1   stage-1   participant-2_task-1.fif   600   NaN
+```
+
 After this, executing the script `s0_createMetaFile.m` will generate the project database, and store it (by default) in the `meta/` folder (this is, file `meta/times.mat`).
 
 # Automatic detection of artifacts (s1)
