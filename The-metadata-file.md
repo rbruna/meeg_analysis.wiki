@@ -29,3 +29,69 @@ The structure of the file is as follows:
   * `types`: Cell array containing the dictionary of component labels.
   * `SOBI`: Structure containing the mixing and unmixing matrices for each channel type, along with the component labels.
   * `history`: Cell array containing the past versions of the "compinfo" structure.
+
+
+---
+
+The file contains several variables:
+* `subject`: String containing the participant ID.
+* `task`: String containing the task ID.
+* `stage`: String containing the stage (session) ID.
+* `fileinfo`: Array of structures, with one entry per data file, containing the file metadata.
+* `chaninfo`: Structure for the channel metadata, containing information about the channels.
+* `artinfo`: Structure for the artifact definition, containing information about the defined artifacts.
+* `compinfo`: Structure for the independent components, containing information about the independent components.
+
+We can split these variables into identifiers, file information, and pre-processing metadata.
+
+# Identifiers
+
+The three main entries in the file, namely `subject`, `task`, and `stage` (session), contain unique identifiers for the data referred by the file, and determine the file name.
+
+These variables are defined from the information in the `times` file, and are never modified.
+
+# File information
+
+The entry `fileinfo` in the metadata file contains information about the raw files from which the data referred by the file is obtained. The variable is an array of structures, with as many entries as raw files, each containing the fields:
+* `dataset`: Full path (usually relative) to the current raw data file.
+* `index`: In the case of a task divided into several files, index of the current file.
+* `begtime`: Time, in seconds, where the useful data starts in the file. `NaN` indicates the beginning of the file itself.
+* `endtime`: Time, in seconds, where the useful data ends in the file. `NaN` indicates the end of the file itself.
+* `header`: File metadata, in FieldTrip header format.
+* `headshape`: If defined, head shape of the participant.
+* `event`: List of events in the current raw data file.
+
+The first four fields (`dataset`, `index`, `begtime`, and `endtime`) are defined in the `times` file, if provided. The field `index` is usually contiguous, this is, if a _metadata_ file contains information from 4 files, there are 4 entries in the `fileinfo` variable with values of `index` 1 to 4). However, if several raw data files are defined in the `times` file, and one of the files does not exist, the raw data file is skipped, as well as the corresponding index.
+
+This variable is defined from the information in the `times` file and the metadata read from the raw data file, and is never modified.
+
+# Pre-processing metadata
+
+This group of variables contains information about the bad channels, artifacts, and bad components in the data, and ar the only variables that are modified during the pre-processing.
+
+## Bad channel definition
+
+The variable `chaninfo` contains information about the channels in the data. At the moment, there is only one defined field, `bad`, a cell array containing the labels of the bad channels, if any. The contents of this list can be modified during the [[manual revision of artifacts]], and is kept during the pre-processing, and in the [[sketch|The sketch file]] and [[segments|The segments file]] files.
+
+## Artifacts definition
+
+The entry `artinfo` is the _metadata_ file contains information about the defined artifacts, including the defined artifacts themselves and information about when the artifact were last modified, and by which step in the pre-processing pipeline.
+
+The variable is an structure with fields:
+* `step`: String containing the last step where this structure was edited.
+* `date`: String containing the last time when this structure was edited.
+* `config`: FieldTrip configuration structure listing the parameters used the last time this structure was edited.
+* `artifact`: FieldTrip artifact structure with the current artifact definition (with entries for the different artifact types).
+* `history`: Cell array containing the past versions of the "artinfo" structure.
+
+## Independent component definition.
+
+The entry `compinfo` is the last entry in the _metadata_ file, and contains information about the definition of the independent components (the mixing and unmixing matrices) and the labels (wether a component is a data component or an artifact component, as labeled in the [[manual labeling of the independent components]].
+
+The variable is an structure with fields:
+* `step`: String containing the last step where this structure was edited.
+* `date`: String containing the last time when this structure was edited.
+* `config`: FieldTrip configuration structure listing the parameters used the last time this structure was edited.
+* `types`: Cell array containing the dictionary of component labels.
+* `SOBI`: Structure containing the mixing and unmixing matrices for each channel type, along with the component labels.
+* `history`: Cell array containing the past versions of the "compinfo" structure.
