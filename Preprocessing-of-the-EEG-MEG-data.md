@@ -55,7 +55,7 @@ The code allows for the automatic detection of 3 different types of artifacts, e
 1. SQUID jumps, using the channels defined in `config.channel.jump`. Generic channel descriptions as "MEG" or "EEG" can be used here, and FieldTrip will recognize most of them.<br/>The search for this kind of artifacts can be disable by setting `config.lookfor.jump` to `false`.
 1. Muscular artifacts, using the channels defined in `config.channel.muscle`. Generic channel descriptions as "MEG" or "EEG" can be used here, and FieldTrip will recognize most of them.<br/>The search for this kind of artifacts can be disable by setting `config.lookfor.muscle` to `false`.
 
-Executing the script `s1_artifactExtraction.m` will (1) load all the data files for each combination of participant, task and stage ID, (2) extract the metadata from these files, (3) look for the requested artifacts, and (4) store all this information as a _[[metadata|The-metadata-file]]_ file in (by default) the `meta/trl/` folder, with the name `participant-ID_task-IDstage-ID.mat`.
+Executing the script `s1_artifactExtraction.m` will 1) load all the data files for each combination of participant, task, and stage ID; 2) extract the metadata from these files; 3) look for the requested artifacts; and 4) store all this information as a _[[metadata|The-metadata-file]]_ file in (by default) the `meta/trl/` folder, with the name `participant-ID_task-IDstage-ID.mat`.
 
 This script also allows for some extended options, like channel renaming, that listed in the [[main article|Automatic-detection-of-artifacts]].
 
