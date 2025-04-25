@@ -27,7 +27,7 @@ The contents of the file strongly resembles those of the _[[metadata|The metadat
   * `date`: String containing the last time when this structure was edited.
   * `config`: FieldTrip configuration structure listing the parameters used the last time this structure was edited.
   * `types`: Cell array containing the dictionary of component labels.
-  * `SOBI`: Structure containing the mixing and unmixing matrices for each data type, along with the component labels.
+  * `SOBI`: Structure containing the mixing and unmixing matrices for for the specific channel type in the file, along with the component labels.
   * `history`: Cell array containing the past versions of the "compinfo" structure.
 * `trialinfo`: Structure with information about the segmented epochs, containing the following information:
   * `trialdef`: A FieldTrip trial definition table, with as many rows as epochs, and at least three columns (beginning sample for the epoch, ending sample for the epoch, and offset of the first sample respect to the zero-sample, in samples). Extra columns are epoch identifiers, for example condition, type of stimulous, response, etc.
