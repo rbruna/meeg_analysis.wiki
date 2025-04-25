@@ -1,6 +1,6 @@
-## Other features
+# Other features
 
-### Channel renaming
+## Channel renaming
 
 As indicated above, FieldTrip is able to identify channels pertaining to several generic groups, as "EOG" or "MEG". To do this, the code uses the labels of the channels, and compares them against a database. In occasions, the names of the channels in the data are not informative (for example, "X1" for "External channel #1") and FieldTrip will fail at detecting its nature.
 
@@ -10,7 +10,7 @@ To avoid this, it is possible to rename some channels of the data in this step, 
 * The channels listed in `config.physio.EMG` will be renamed as electromyogram channels, using the generic name "EMG###" with "###" the number of order of the channel in this list.
 
 
-### Special modes
+## Special modes
 
 By default, the artifact extraction uses the database generated in the previous step. However, there are other two modes of working:
 1. The default mode is to load the database generated in the previous step, and look for the data files indicated there under the root path defined in `config.path.raw`.
