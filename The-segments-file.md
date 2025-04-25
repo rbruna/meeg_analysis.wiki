@@ -3,6 +3,7 @@ The _segments_ file, stored in `data/segments/` and/or `data/segments_split/`, i
 The file itself is built around the `trialdata` field, a FieldTrip data structure, together with the [[metadata|The metadata file]] generated during the pre-processing steps, and some extra metadata related to the data segmentation.
 
 The structure of the file is as follows:
+* `subject`: String containing the participant ID.
 * `task`: String containing the task ID.
 * `stage`: String containing the stage ID.
 * `fileinfo`: Array of structures, with one entry per data file, containing the following information:
