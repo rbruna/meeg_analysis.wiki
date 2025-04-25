@@ -5,7 +5,7 @@ The file itself is built around the `trialdata` field, a FieldTrip data structur
 The structure of the file is as follows:
 * `subject`: String containing the participant ID.
 * `task`: String containing the task ID.
-* `stage`: String containing the stage ID.
+* `stage`: String containing the stage (session) ID.
 * `fileinfo`: Array of structures, with one entry per data file, containing the following information:
   * `dataset`: Full path (usually relative) to the current data file.
   * `index`: In the case of a task divided into several files, index of the current file.
