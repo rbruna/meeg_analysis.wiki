@@ -83,7 +83,7 @@ Briefly, BSS consists in finding an optimal projection of the data such that the
 
 Executing the script `s3_extractIC.m`performs this component analysis over the data. In order to find an optimal projection for data with different orders of magnitude (for example, EEG and MEG data, or gradiometers and magnetometers in Neuromag systems), the component analysis is performed separately for each of the channel groups defined in `config.channel.data`. Furthermore, neither the channels marked as "bad" in previous analyses nor those defined in `config.data.ignore` are taken into account for it. The result is stored along with the rest of the metadata, and can be used in the next steps.
 
-In order to get a good estimation of the real independent components of the data, not affected by noise, the segments marked as artifacted will not be included in the SOBI algorithm. The only exception in the default configuration are the eye-related artifacts (blinks and eye movements), as these artifacts are usually easy to remove using this procedure. The labels of the artifacts **not** included in the analysis can be defined by modifying the value of `config.artifact`.
+In order to get a good estimation of the real independent components of the data, not affected by noise, the segments marked as artifacted will not be included in the SOBI algorithm. The only exception in the default configuration are the eye-related artifacts (blinks and eye movements), as these artifacts are usually easy to remove using this procedure. The labels of the artifacts **not** to be included in the analysis can be defined by modifying the value of `config.artifact`.
 
 
 # Manual labeling of the independent components (s4)
