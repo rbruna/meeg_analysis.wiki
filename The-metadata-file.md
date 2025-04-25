@@ -82,7 +82,7 @@ The variable is an structure with fields:
 * `date`: String containing the last time when this structure was edited.
 * `config`: FieldTrip configuration structure listing the parameters used the last time this structure was edited.
 * `artifact`: FieldTrip artifact structure with the current artifact definition (with entries for the different artifact types).
-* `history`: Cell array containing the past versions of the "artinfo" structure.
+* `history`: Cell array containing the past versions of the `artinfo` structure.
 
 ## Independent component definition.
 
@@ -94,4 +94,12 @@ The variable is an structure with fields:
 * `config`: FieldTrip configuration structure listing the parameters used the last time this structure was edited.
 * `types`: Cell array containing the dictionary of component labels.
 * `SOBI`: Structure containing the mixing and unmixing matrices for each channel type, along with the component labels.
-* `history`: Cell array containing the past versions of the "compinfo" structure.
+* `history`: Cell array containing the past versions of the `compinfo` structure.
+
+The `SOBI` field requires special attention. As the independent components are calculated separately for each channel type defined during the [[extraction of the independent components]], this file contains une field for each channel type, label as the channel type itself (usually `MEG` for MEG data, `MEGMAG` for magnetometers, `MEGGRAD` for gradiometers, and `EEG` for EEG data, but not limited to those). Each of these entries is a structure with fields:
+* `topolabel`: A cell array containing the list of labels (and the order) of the channels used to build the independent components. This includes the channels of the selected channel type, excluding bad channels (those listed in `chaninfo.bad`) and ignored channels (those defined in `config.data.ignore` in `s3_extractIC.m`).
+* `mixing`: The mixing matrix to transform the independent components into channel data.
+* `unmixing`: The separation matrix to transform the channel data into independent components.
+* `type`: An array with as many entries as components, labeling each component as clean data (0), EOG-related component (1), or EKG-related component (2).
+
+The fields `topolabel`, `mixing`, and `unmixing` are once defined during the [[extraction of the independent components]], and the field `type` can be modified using the [[manual labeling of the independent components]].
