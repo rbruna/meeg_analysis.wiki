@@ -27,5 +27,5 @@ The structure of the file is as follows:
   * `date`: String containing the last time when this structure was edited.
   * `config`: FieldTrip configuration structure listing the parameters used the last time this structure was edited.
   * `types`: Cell array containing the dictionary of component labels.
-  * `SOBI`: Structure containing the mixing and unmixing matrices for each data type, along with the component labels.
+  * `SOBI`: Structure containing the mixing and unmixing matrices for each channel type, along with the component labels.
   * `history`: Cell array containing the past versions of the "compinfo" structure.
