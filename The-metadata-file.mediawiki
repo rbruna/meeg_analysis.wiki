@@ -1,4 +1,4 @@
-The metadata files, stored in <code>meta/trl/</code> constitute the primary database of the pre-processing section. These files are generated in the first step (s1), usually from the information in the <code>times</code> file, and contain all the metadata of interest from the original data files and the automatic and user-performed procedures.
+The metadata files, stored in <code>meta/trl/</code>, constitute the primary database of the pre-processing section. These files are generated in the first step (s1), usually from the information in the <code>times</code> file, and contain all the metadata of interest from the original data files and the automatic and user-performed procedures.
 
 The name of the metadata file contains information about the participant ID, the task ID, and the stage ID, such as <code>participant-ID_task-IDstage-ID.mat</code>. This serves a twofold purpose: first, it allows for the easy identification of the data inside the file, and second, it avoids collisions between files, as each combination of these three IDs must be unique inside a project.
 
