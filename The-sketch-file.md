@@ -33,13 +33,15 @@ In addition to those three columns, the trial definition can contain as many col
 
 # Summary of the data
 
-The entries `erfdata` and `frequedata` contain the per-epoch data in the raw file, but only in the frequency band defined in [[step 5|Preprocessing-of-the-EEG-MEG-data#segmentation-of-the-data-s5]]. The `freqdata` entry contains spectra information, and is always present. The `erfdata` entry, on the other hand, contains time information, which is only informative for time-locked data, and therefore is only present in task data.
+The purpose of the _sketch_ file is to create a summary of the data to be manually modified in [[step 6|Preprocessing-of-the-EEG-MEG-data#manual-revision-of-the-segmented-data-s6]]. This summary consists of data representation both in time (`erfdata`) and spectrum (`freqdata`).
 
 ## Time-locked summary of the data
 
+The variable `erfdata` consists as a FieldTrip's [timelock data](https://github.com/fieldtrip/fieldtrip/blob/release/utilities/ft_datatype_timelock.m) structure. This data is only informative for time-locked data, and therefore is only present in task data. To obtain this data, the raw data is segmented according to the epoch definition (field `trialinfo.trialdef` above), adding at each side the padding defined in `config.padding` in [[step 5|Preprocessing-of-the-EEG-MEG-data#segmentation-of-the-data-s5]]. This epoched data is filtered in the band defined in `config.erfband`, the padding is removed, and the data is decimated to the minimum sampling rate fulfilling [Nyquist's theorem](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem).
 
 ## Spectral summary of the data
 
+The variable `freqdata` consists of a FieldTrip's [freq data](https://github.com/fieldtrip/fieldtrip/blob/release/utilities/ft_datatype_freq.m) structure containing the Fourier transform of the per-epoch data. The data is represented only in the frequency range defined in `config.freqband` in [[step 5|Preprocessing-of-the-EEG-MEG-data#segmentation-of-the-data-s5]], and the frequency information is extracted from an alternative epoch with, as least, the length defined in `config.segment`. If the defined epoch is shorter than that length, the epoch for the calculation of the spectral information is extended.
 
 # Epochs and components labeling information
 
