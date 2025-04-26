@@ -19,7 +19,7 @@ The first entries in the file (`subject`, `task`, `stage`, `fileinfo`, `chaninfo
 
 # Segmentation information
 
-The `trialinfo` entry in the file contains the epoch definition generated in step 5, either stimulus-related epochs (for task data) or continuous epochs avoiding artifacts (for task-free data). This entry consists of an structure with three fields:
+The `trialinfo` entry in the file contains the epoch definition generated in step 5, either stimulus-related epochs (for task data) or continuous epochs avoiding artifacts (for task-free data). This entry is an structure with three fields:
 * `trialdef`: A FieldTrip trial definition matrix, with as many rows as epochs, and at least three columns.
 * `trialfile`: An array with as many entries as epochs, indicating the identifier of the file from which the epoch was obtained. If only one raw data file was provided, its value is always 1.
 * `trialpad`: Length of the real data padding appended to each side of the epoch, in seconds. This data is not guaranteed to be artifact-free, and must be removed after filtering.
