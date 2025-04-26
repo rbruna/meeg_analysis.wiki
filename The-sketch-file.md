@@ -43,4 +43,4 @@ The entries `erfdata` and `frequedata` contain the per-epoch data in the raw fil
 
 # Epochs and components labeling information
 
-The entry `cleaninfo` in the sketch file contains information about the good and bad epochs, as well as information labeling the different components. The information in this entry is generated in [[step 5|Preprocessing-of-the-EEG-MEG-data#segmentation-of-the-data-s5]] from the _[[metadata|The metadata file]]_ file, and updated in [[step 6|Preprocessing-of-the-EEG-MEG-data#manual-revision-of-the-segmented-data-s6]].
+The `cleaninfo` entry in the sketch file contains information about the good and bad epochs, as well as information labeling the different components. The information in this entry is generated in [[step 5|Preprocessing-of-the-EEG-MEG-data#segmentation-of-the-data-s5]] from the _[[metadata|The metadata file]]_ file, and updated in [[step 6|Preprocessing-of-the-EEG-MEG-data#manual-revision-of-the-segmented-data-s6]].
